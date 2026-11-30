@@ -402,17 +402,55 @@ def logo_b64():
 st.markdown(
     """
     <style>
-    .hero {
-        background: #000000; border-radius: 16px; padding: 8px 12px 12px 12px;
-        margin-bottom: 18px; text-align: center;
-    }
-    .hero img { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto; }
-    .hero h1 { margin: 0; font-size: 2rem; color: white; }
-    .hero p { margin: 8px 0 0 0; font-size: 1.05rem; color: #CDE7CD; }
-    .card { padding: 20px 24px; border-radius: 14px; margin-top: 10px; }
-    .card h2 { margin: 0 0 6px 0; }
-    .card-warn { background: #FFEBEE; border-left: 8px solid #C62828; color: #5D1010; }
-    .card-ok { background: #E8F5E9; border-left: 8px solid #2E7D32; color: #123D16; }
+    .stApp { background: linear-gradient(180deg, #FFFBEF 0%, #F3F8E6 100%); }
+.block-container { padding-top: 2rem; }
+
+[data-testid="stSidebar"] { background: #EAF3D6; border-right: 5px solid #EFA405; }
+
+.hero {
+    background: linear-gradient(135deg, #12530A 0%, #5E8A12 60%, #EFA405 100%);
+    border-bottom: 6px solid #EFA405;
+    border-radius: 18px; padding: 16px 12px 20px 12px; margin-bottom: 20px; text-align: center;
+    box-shadow: 0 6px 18px rgba(18, 83, 10, 0.25);
+}
+.hero img { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto;
+    background: #FFFFFF; border-radius: 14px; padding: 10px; box-sizing: border-box; }
+.hero h1 { margin: 0; font-size: 2rem; color: #FFFFFF; }
+.hero p { margin: 10px 0 0 0; font-size: 1.05rem; color: #FFFFFF; font-weight: 500; }
+
+.stApp h3 { color: #12530A; border-left: 8px solid #EFA405; padding-left: 12px; }
+
+[data-testid="stMetric"] {
+    background: #FFFFFF; border: 2px solid #86AB14; border-radius: 14px;
+    padding: 14px 16px; box-shadow: 0 3px 10px rgba(18, 83, 10, 0.12);
+}
+[data-testid="stMetricValue"] { color: #12530A; font-weight: 700; }
+[data-testid="stMetricLabel"] { color: #4B5A1E; }
+
+.stButton > button, [data-testid="stBaseButton-secondary"] {
+    border-radius: 12px; border: 2px solid #12530A; background: #FFFFFF; color: #12530A; font-weight: 600;
+}
+.stButton > button:hover, [data-testid="stBaseButton-secondary"]:hover {
+    background: #EFA405; border-color: #EFA405; color: #2B1F00;
+}
+.stButton > button[kind="primary"], [data-testid="stBaseButton-primary"] {
+    background: #12530A; color: #FFFFFF; border: 2px solid #12530A;
+}
+.stButton > button[kind="primary"]:hover, [data-testid="stBaseButton-primary"]:hover {
+    background: #EFA405; border-color: #EFA405; color: #2B1F00;
+}
+
+[data-testid="stRadio"] label {
+    background: #FFFFFF; border: 2px solid #86AB14; border-radius: 12px;
+    padding: 8px 12px; margin-bottom: 8px;
+}
+[data-testid="stAlert"] { border-radius: 12px; }
+[data-testid="stChatMessage"] { background: #FFFFFF; border: 1px solid #D9E6B8; border-radius: 14px; }
+
+.card { padding: 20px 24px; border-radius: 16px; margin-top: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10); }
+.card h2 { margin: 0 0 6px 0; }
+.card-warn { background: #FFEBEE; border-left: 10px solid #C62828; color: #5D1010; }
+.card-ok { background: #E8F5E9; border-left: 10px solid #2E7D32; color: #123D16; }
     </style>
     """,
     unsafe_allow_html=True,
