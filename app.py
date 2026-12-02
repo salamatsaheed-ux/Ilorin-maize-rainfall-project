@@ -23,6 +23,7 @@ st.set_page_config(page_title="MaizeGuard", page_icon=_icon, layout="wide")
 GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 THRESHOLD = 0.70
 LEARN_MORE_URL = "https://github.com/salamatsaheed-ux/Ilorin-maize-rainfall-project#readme"
+APP_NAME = "MaizeGuard"
 
 COLS = ["PRECTOTCORR", "RH2M", "T2M_MAX", "T2M_MIN", "T2M_RANGE", "sin_doy", "cos_doy"]
 INPUTS = ["PRECTOTCORR", "RH2M", "T2M_MAX", "T2M_MIN"]
@@ -155,7 +156,7 @@ with st.sidebar:
     lang = st.selectbox("Language / Èdè", LANGS)
     st.caption("📍 Ilorin, Kwara State")
     st.divider()
-    st.link_button("Learn more about MaizeGuard", LEARN_MORE_URL)
+    page = st.radio("Menu", ["🏠 Home", "ℹ️ About"], label_visibility="collapsed")
 
 
 def t(key):
@@ -376,7 +377,43 @@ def ask_assistant(history, question, lang_label):
                 break
     return friendly.get(lang_label, friendly["English"])
 
+def render_about():
+    st.subheader("About " + APP_NAME)
+    st.write(
+        f"{APP_NAME} helps farmers in Ilorin understand and plan for dry-spell risks. "
+        "It connects to NASA POWER for weather information and forecast data. "
+        "For its dry-spell prediction, the model analyses observed weather from the "
+        "previous 14 days, including daily rainfall, total rainfall, the number of "
+        "rainy days, average temperature and consecutive dry days. It then estimates "
+        "whether a dry spell may begin within the next 7 days. A dry spell is defined "
+        "as 8 or more consecutive days with less than 1 mm of rainfall per day. "
+        "We are starting with maize and plan to support more crops in the future."
+    )
 
+    st.markdown("**How to use it**")
+    st.write("1. Pick a date and press Load weather.  2. Press Predict to see your warning.  3. Open Ask to ask a question.")
+    st.markdown("**How well does it work?**")
+    st.write(
+        "MaizeGuard was developed using 45 years of rainfall records for Ilorin, "
+        "from 1981 to 2025, and tested on 13 years it had not seen during training. "
+        "In testing, it detected about 6 out of every 10 dry spells. "
+        "Of every 10 warnings it gave, about 3 were followed by a qualifying dry spell. "
+        "This means some warnings may not be followed by a dry spell, and some dry spells "
+        "may go undetected. MaizeGuard is a decision-support tool, not a guaranteed "
+        "weather forecast or a substitute for local agricultural advice."
+    )
+    st.markdown("**Where the information comes from**")
+    st.markdown(
+        "- Weather data: [NASA POWER](https://power.larc.nasa.gov)\n"
+        "- Dry spells in 2026: [FAO GIEWS Nigeria Country Brief, 16 Sept 2026](https://www.fao.org/giews/countrybrief/country/NGA/pdf/NGA.pdf)\n"
+        "- Planting dates: [Mkuhlani et al., PLOS ONE, 2024](https://doi.org/10.1371/journal.pone.0300427)"
+    )
+    st.markdown("**Your privacy**")
+    st.write(
+    "You do not need to provide your name or phone number to use this prototype. "
+    "We may introduce optional user information in future versions to improve "
+    "the service, with appropriate notice and consent."
+)
 # ---------- state ----------
 def set_example():
     st.session_state["days"] = pd.DataFrame(EXAMPLE["data"])
@@ -451,6 +488,9 @@ st.markdown(
 .card h2 { margin: 0 0 6px 0; }
 .card-warn { background: #FFEBEE; border-left: 10px solid #C62828; color: #5D1010; }
 .card-ok { background: #E8F5E9; border-left: 10px solid #2E7D32; color: #123D16; }
+.howto { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.howto div { flex: 1; min-width: 200px; background: #FFFFFF; border: 2px solid #86AB14; border-radius: 14px; padding: 12px 14px; }
+.howto .n { display: inline-block; background: #EFA405; color: #2B1F00; font-weight: 700; border-radius: 50%; width: 28px; height: 28px; text-align: center; line-height: 28px; margin-right: 8px; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -470,6 +510,19 @@ st.markdown(
       <p>{t("tagline")}</p>
     </div>
     """,
+    unsafe_allow_html=True,
+)
+
+if page.endswith("About"):
+    render_about()
+    st.stop()
+
+st.markdown(
+    """<div class="howto">
+    <div><span class="n">1</span> Pick a date, press <b>Load weather</b></div>
+    <div><span class="n">2</span> Press <b>Predict</b> to see your warning</div>
+    <div><span class="n">3</span> Use <b>Ask</b> to ask a question</div>
+    </div>""",
     unsafe_allow_html=True,
 )
 
@@ -541,6 +594,8 @@ with nav_col:
         label_visibility="collapsed",
     )
 
+question = st.chat_input("Ask a question...") if choice == "ask" else None
+
 with main_col:
     if choice == "warn":
         if st.button(t("predict"), type="primary"):
@@ -603,11 +658,8 @@ with main_col:
                 st.caption(t("check_again"))
 
     else:
-        st.write("**MaizeGuard Assistant**")
-        st.caption(
-            'Ask in your own words, for example: "When do the rains usually start?" '
-            "Please do not type personal details."
-        )
+        st.write("**Assistant**")
+        st.caption('Ask in your own words, for example: "When do the rains usually start?" Please do not type personal details.')
 
         if "chat" not in st.session_state:
             st.session_state["chat"] = []
@@ -616,7 +668,6 @@ with main_col:
             with st.chat_message(m["role"]):
                 st.write(m["text"])
 
-        question = st.chat_input("Ask MaizeGuard...")
         if question:
             with st.chat_message("user"):
                 st.write(question)
