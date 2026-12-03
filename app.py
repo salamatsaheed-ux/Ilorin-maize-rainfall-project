@@ -41,112 +41,91 @@ EXAMPLE = {
 
 # ---------- translations ----------
 # Lines marked NEW were written by the assistant: a native speaker must check them.
-LANGS = ["English", "Pidgin", "Yorùbá"]
+LANGS = ["English", "Yorùbá"]
 
 TEXT = {
     "tagline": {
         "English": "Rainfall-based planting and dry-spell guidance for maize farmers in Ilorin.",
-        "Pidgin": "Rain information to help maize farmers for Ilorin know when to plant and when dry spell fit come.",
         "Yorùbá": "Ìmọ̀ràn nípa òjò àti ọ̀dá fún àwọn àgbẹ̀ àgbàdo ní Ìlọrin.",
     },
     "tab_warning": {
         "English": "Dry-spell warning",
-        "Pidgin": "Dry spell warning",
         "Yorùbá": "Ìkìlọ̀ ọ̀dá",
     },
     "tab_ask": {
         "English": "Ask MaizeGuard",
-        "Pidgin": "Ask MaizeGuard",
         "Yorùbá": "Béèrè lọ́wọ́ MaizeGuard",
     },
     "date_label": {
         "English": "Date to check",
-        "Pidgin": "Date wey you wan check",
         "Yorùbá": "Ọjọ́ tí ẹ fẹ́ ṣàyẹ̀wò",
     },
     "load_btn": {
         "English": "Load weather",
-        "Pidgin": "Load weather",
         "Yorùbá": "Gbé ojú ọjọ́ wọlé",
     },
     "example_btn": {  # NEW
         "English": "Try an example",
-        "Pidgin": "See example",
         "Yorùbá": "Wo àpẹẹrẹ",
     },
     "loaded": {
         "English": "Weather loaded.",
-        "Pidgin": "Weather don load.",
         "Yorùbá": "A ti gbé ojú ọjọ́ wọlé.",
     },
     "not_ready": {
         "English": "Weather for this date is not ready yet. Please pick an earlier date.",
-        "Pidgin": "Weather for this date never ready. Abeg pick earlier date.",
         "Yorùbá": "Ojú ọjọ́ ọjọ́ yìí kò tíì wà. Ẹ jọ̀wọ́, ẹ yan ọjọ́ tó ṣáájú.",
     },
     "load_failed": {
         "English": "Could not load the weather. Please check your internet and try again.",
-        "Pidgin": "We no fit load the weather. Abeg check your network make you try again.",
         "Yorùbá": "A kò lè gbé ojú ọjọ́ wọlé. Ẹ jọ̀wọ́, ẹ ṣàyẹ̀wò íńtánẹ́ẹ̀tì yín, kí ẹ tún gbìyànjú.",
     },
     "update_hint": {  # NEW
         "English": "You picked a new date. Press Load weather to use it.",
-        "Pidgin": "You pick new date. Press Load weather make e use am.",
         "Yorùbá": "Ẹ ti yan ọjọ́ tuntun. Ẹ tẹ Gbé ojú ọjọ́ wọlé láti lò ó.",
     },
     "weather_upto": {  # NEW
         "English": "Weather up to {d}",
-        "Pidgin": "Weather up to {d}",
         "Yorùbá": "Ojú ọjọ́ títí di {d}",
     },
     "predict": {
         "English": "Predict",
-        "Pidgin": "Check am",
         "Yorùbá": "Ṣàyẹ̀wò",
     },
     "risk_label": {
         "English": "Dry-spell risk",
-        "Pidgin": "Dry spell risk",
         "Yorùbá": "Ewu ọ̀dá",
     },
     "warn_title": {
         "English": "Warning: a dry spell is likely",
-        "Pidgin": "Warning: dry spell fit come",
         "Yorùbá": "Ìkìlọ̀: ó ṣeé ṣe kí ọ̀dá dé",
     },
     "warn_body": {
         "English": "A dry spell may start within the next 7 days. Consider delaying planting by a few days, or plan to protect young plants (mulch, water if available).",
-        "Pidgin": "Dry spell fit start inside the next 7 days. Better wait small before you plant, or protect the young plants (cover the ground with dry grass, and water dem if you fit).",
         "Yorùbá": "Ọ̀dá lè bẹ̀rẹ̀ láàrín ọjọ́ méje tó ń bọ̀. Ẹ lè dúró díẹ̀ kí ẹ tó gbìn, tàbí kí ẹ dáàbò bo àwọn ọ̀gbìn tuntun (ẹ fi koríko gbígbẹ bo ilẹ̀, kí ẹ sì bomi rin wọ́n tí ẹ bá lè).",
     },
     "strong": {
         "English": "Strong signal.",
-        "Pidgin": "The signal strong well well.",
         "Yorùbá": "Àmì náà lágbára gan-an.",
     },
     "ok_title": {
         "English": "No warning",
-        "Pidgin": "No warning",
         "Yorùbá": "Kò sí ìkìlọ̀",
     },
     "ok_body": {
         "English": "A dry spell is not expected in the next 7 days. Keep checking, because conditions can change quickly.",
-        "Pidgin": "We no expect dry spell for the next 7 days. Keep checking, because weather fit change quick quick.",
         "Yorùbá": "A ò retí ọ̀dá láàrín ọjọ́ méje tó ń bọ̀. Ẹ máa ṣàyẹ̀wò lẹ́ẹ̀kan sí i, nítorí ojú ọjọ́ lè yí padà kíákíá.",
     },
     "off_season": {
         "English": "This date is outside the rainy season (March to October), when the warning works. Dry weather is normal at this time of year, so no warning is given. You can ask MaizeGuard when the rains usually start.",
-        "Pidgin": "This date no dey inside the rainy season (March to October) wey the warning dey work. Dry weather normal for this time, so we no dey give warning. You fit ask MaizeGuard when rain dey usually start.",
         "Yorùbá": "Ọjọ́ yìí kò sí nínú àsìkò òjò (Oṣù Kẹta sí Oṣù Kẹwàá) tí ìkìlọ̀ ti ń ṣiṣẹ́. Ó jẹ́ àdáyébá kí ojú ọjọ́ gbẹ ní àkókò yìí, nítorí náà a kò fi ìkìlọ̀ kankan hàn. Ẹ lè béèrè lọ́wọ́ MaizeGuard ìgbà tí òjò máa ń bẹ̀rẹ̀.",
     },
     "check_again": {  # NEW
         "English": "Check again in a few days, because the weather changes.",
-        "Pidgin": "Check again after few days, because weather dey change.",
         "Yorùbá": "Ẹ tún ṣàyẹ̀wò lẹ́yìn ọjọ́ díẹ̀, nítorí ojú ọjọ́ máa ń yí padà.",
     },
     "listen": {
         "English": "Listen",
-        "Pidgin": "Hear am",
         "Yorùbá": "Gbọ́",
     },
 }
@@ -247,7 +226,7 @@ def fetch_weather(last_day):
 
 
 # ---------- read-aloud ----------
-LANG_CODES = {"English": "en-GB", "Pidgin": "en-NG", "Yorùbá": "yo-NG"}
+LANG_CODES = {"English": "en-GB", "Yorùbá": "yo-NG"}
 
 
 def listen_button(text, lang_label, button_label):
@@ -325,7 +304,7 @@ def ask_assistant(history, question, lang_label):
 
     system = (
         "You are the MaizeGuard Assistant, a friendly helper for maize farmers in Ilorin, Nigeria. "
-        f"Reply in {lang_label} (if Pidgin, use simple Nigerian Pidgin; if Yoruba, use simple Yoruba). "
+        f"Reply in {lang_label} (if Yoruba, use simple Yoruba). "
         "Talk like a helpful neighbour who knows farming: 2 to 4 short sentences, plain words, "
         "no headings, and no bullet lists unless the farmer asks for a list. "
         "Answer only what was asked. Do not repeat numbers the farmer did not ask about. "
@@ -355,7 +334,6 @@ def ask_assistant(history, question, lang_label):
 
     friendly = {
         "English": "The assistant is busy right now. Please try again in a minute.",
-        "Pidgin": "The assistant dey busy now. Abeg try again after small time.",
         "Yorùbá": "Olùrànlọ́wọ́ náà ń ṣiṣẹ́ lọ́wọ́ báyìí. Ẹ jọ̀wọ́, ẹ gbìyànjú lẹ́ẹ̀kan sí i láìpẹ́.",
     }
 
