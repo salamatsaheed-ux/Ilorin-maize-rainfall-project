@@ -15,16 +15,16 @@ import hashlib
 
 try:
     from PIL import Image
-    _icon = Image.open("maizeguard_icon.png")
+    _icon = Image.open("farmcastai_icon.png")
 except Exception:
     _icon = "🌽"
 
-st.set_page_config(page_title="MaizeGuard", page_icon=_icon, layout="wide")
+st.set_page_config(page_title="FarmCast", page_icon=_icon, layout="wide")
 
 GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 THRESHOLD = 0.70
 LEARN_MORE_URL = "https://github.com/salamatsaheed-ux/Ilorin-maize-rainfall-project#readme"
-APP_NAME = "MaizeGuard"
+APP_NAME = "FarmCast"
 
 COLS = ["PRECTOTCORR", "RH2M", "T2M_MAX", "T2M_MIN", "T2M_RANGE", "sin_doy", "cos_doy"]
 INPUTS = ["PRECTOTCORR", "RH2M", "T2M_MAX", "T2M_MIN"]
@@ -54,8 +54,8 @@ TEXT = {
         "Yorùbá": "Ìkìlọ̀ ọ̀dá",
     },
     "tab_ask": {
-        "English": "Ask MaizeGuard",
-        "Yorùbá": "Béèrè lọ́wọ́ MaizeGuard",
+        "English": "Ask FarmCast",
+        "Yorùbá": "Béèrè lọ́wọ́ FarmCast",
     },
     "date_label": {
         "English": "Date to check",
@@ -304,14 +304,14 @@ def ask_assistant(history, question, lang_label):
     )
 
     system = (
-        "You are the MaizeGuard Assistant, a friendly helper for maize farmers in Ilorin, Nigeria. "
+        "You are the FarmCast Assistant, a friendly helper for maize farmers in Ilorin, Nigeria. "
         f"Reply in {lang_label} (if Yoruba, use simple Yoruba). "
         "Talk like a helpful neighbour who knows farming: 2 to 4 short sentences, plain words, "
         "no headings, and no bullet lists unless the farmer asks for a list. "
         "Answer only what was asked. Do not repeat numbers the farmer did not ask about. "
         "Do not use technical words such as model, score, cut-off, threshold or probability; "
         "say 'high risk' or 'low risk' instead. "
-        "Do not talk about how reliable MaizeGuard is, false alarms or limitations unless the farmer asks; "
+        "Do not talk about how reliable FarmCast is, false alarms or limitations unless the farmer asks; "
         "if asked, answer honestly using the knowledge base. "
         "Do not tell the farmer to see an extension officer unless the question is outside what you know, "
         "and then say so in one short sentence. "
@@ -373,12 +373,12 @@ def render_about():
     st.write("1. Pick a date and press Load weather.  2. Press Predict to see your warning.  3. Open Ask to ask a question.")
     st.markdown("**How well does it work?**")
     st.write(
-        "MaizeGuard was developed using 45 years of rainfall records for Ilorin, "
+        "FarmCast was developed using 45 years of rainfall records for Ilorin, "
         "from 1981 to 2025, and tested on 13 years it had not seen during training. "
         "In testing, it detected about 6 out of every 10 dry spells. "
         "Of every 10 warnings it gave, about 3 were followed by a qualifying dry spell. "
         "This means some warnings may not be followed by a dry spell, and some dry spells "
-        "may go undetected. MaizeGuard is a decision-support tool, not a guaranteed "
+        "may go undetected. FarmCast is a decision-support tool, not a guaranteed "
         "weather forecast or a substitute for local agricultural advice."
     )
     st.markdown("**Where the information comes from**")
@@ -495,7 +495,7 @@ if "days" not in st.session_state:
 @st.cache_data
 def logo_b64():
     try:
-        with open("maizeguard_logo.jpg", "rb") as f:
+        with open("farmcastai_logo.jpg", "rb") as f:
             return base64.b64encode(f.read()).decode()
     except FileNotFoundError:
         return ""
@@ -563,9 +563,9 @@ st.markdown(
 
 _logo = logo_b64()
 hero_inner = (
-    f'<img src="data:image/jpeg;base64,{_logo}" alt="MaizeGuard">'
+    f'<img src="data:image/jpeg;base64,{_logo}" alt="FarmCast">'
     if _logo
-    else "<h1>🌽 MaizeGuard</h1>"
+    else "<h1>🌽 FarmCast</h1>"
 )
 
 st.markdown(

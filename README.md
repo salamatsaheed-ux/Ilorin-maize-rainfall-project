@@ -1,8 +1,8 @@
 <p align="center">
-    <img src="maizeguard_logo.jpg" alt="MaizeGuard logo" width="520">
+    <img src="farmcastai_logo.jpg" alt="FarmCast logo" width="520">
 </p>
 
-# MaizeGuard
+# FarmCast
 
 Rainfall-based planting and dry-spell guidance for maize farmers in Ilorin, Kwara State, Nigeria.
 
@@ -12,10 +12,10 @@ Rainfall-based planting and dry-spell guidance for maize farmers in Ilorin, Kwar
 
 Maize farmers in Ilorin plant when the rains start, but the start varies a lot from year to year, and a long dry spell after planting can destroy young plants. Farmers need simple, local guidance on when dry spells are likely.
 
-## What MaizeGuard does
+## What FarmCast does
 
 - **Dry-spell warning:** checks the last 14 days of weather and warns if a dry spell (8 or more days in a row with less than 1 mm of rain) may start in the next 7 days.
-- **Ask MaizeGuard:** an assistant that explains the result and answers questions about maize planting in Ilorin, using a written knowledge base.
+- **Ask FarmCast:** an assistant that explains the result and answers questions about maize planting in Ilorin, using a written knowledge base.
 - **Local languages:** English and Yorùbá. Read-aloud is available for English and Yoruba text using the browser's voice.
 - **Weather summary:** rain in the last 14 days, rainy days, dry days in a row, and average maximum temperature.
 
@@ -68,7 +68,7 @@ scaling_stats.csv       training mean and spread used to prepare inputs
 onset_history.csv       start of the rains, 1981 to 2025
 data/                   NASA POWER data for Ilorin
 .streamlit/config.toml  app theme
-maizeguard_logo.png     logo
+farmcastai_logo.png     logo
 ```
 
 ## Data and credits

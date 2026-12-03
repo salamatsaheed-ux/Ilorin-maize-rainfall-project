@@ -1,17 +1,17 @@
-# MaizeGuard Knowledge Base
+# FarmCast Knowledge Base
 ## Ilorin, Kwara State, Nigeria
 
-### 1. About MaizeGuard
+### 1. About FarmCast
 
-MaizeGuard is a rainfall-based decision-support prototype designed to help maize farmers in Ilorin understand possible dry-spell risks and make better-informed planting decisions.
+FarmCast is a rainfall-based decision-support prototype designed to help maize farmers in Ilorin understand possible dry-spell risks and make better-informed planting decisions.
 
-MaizeGuard uses weather data and a machine-learning model to assess the possibility of a dry spell within the following seven days, based on the preceding 14 days of weather information.
+FarmCast uses weather data and a machine-learning model to assess the possibility of a dry spell within the following seven days, based on the preceding 14 days of weather information.
 
-MaizeGuard is a guide. It does not replace farmers' experience, local weather information or agricultural extension advice.
+FarmCast is a guide. It does not replace farmers' experience, local weather information or agricultural extension advice.
 
 ### 2. What is a dry spell?
 
-In MaizeGuard, a dry spell is defined as eight or more consecutive days with daily rainfall below 1 mm.
+In FarmCast, a dry spell is defined as eight or more consecutive days with daily rainfall below 1 mm.
 
 A dry spell may affect soil moisture, seed germination and maize establishment, especially when it occurs shortly after planting.
 
@@ -32,25 +32,25 @@ When no warning is given:
 - Conditions can change.
 - The farmer should continue monitoring rainfall and field conditions.
 
-MaizeGuard does not forecast the exact day or amount of rainfall.
+FarmCast does not forecast the exact day or amount of rainfall.
 
-### 4. When does MaizeGuard operate?
+### 4. When does FarmCast operate?
 
-MaizeGuard is designed to provide dry-spell warnings during March to October in Ilorin.
+FarmCast is designed to provide dry-spell warnings during March to October in Ilorin.
 
 From November to February, dry weather is generally expected, so the application does not provide its usual rainy-season dry-spell warning.
 
-MaizeGuard currently covers Ilorin only.
+FarmCast currently covers Ilorin only.
 
-### 5. How reliable is MaizeGuard?
+### 5. How reliable is FarmCast?
 
-MaizeGuard identified approximately 6 out of every 10 dry-spell events in its model testing.
+FarmCast identified approximately 6 out of every 10 dry-spell events in its model testing.
 
 The model may sometimes give a warning when a dry spell does not occur. It may also miss some dry spells.
 
 Its performance may vary from year to year.
 
-Farmers should use MaizeGuard alongside their own experience, field observations and available weather information.
+Farmers should use FarmCast alongside their own experience, field observations and available weather information.
 
 Do not describe the model as perfectly accurate or guarantee that a warning will occur.
 
@@ -84,9 +84,9 @@ Early-maturing maize varieties may reduce exposure to some late-season dry spell
 
 Planting after rainfall has become more consistent may reduce the risk of seedling loss from early dry spells.
 
-### 8. What MaizeGuard cannot help with
+### 8. What FarmCast cannot help with
 
-MaizeGuard does not provide:
+FarmCast does not provide:
 - Pesticide application rates.
 - Fertiliser application rates.
 - Loan or financial advice.
@@ -97,9 +97,9 @@ MaizeGuard does not provide:
 
 For these matters, farmers should consult their local agricultural extension officer or another qualified agricultural professional.
 
-### 9. How Ask MaizeGuard should respond
+### 9. How Ask FarmCast should respond
 
-Ask MaizeGuard should:
+Ask FarmCast should:
 - Use simple, everyday language.
 - Explain model warnings without exaggerating.
 - Give practical guidance relevant to the farmer's situation.
@@ -114,7 +114,7 @@ Ask MaizeGuard should:
 
 ### 10. Example response
 
-If a farmer asks: "MaizeGuard gave me a dry-spell warning. What should I do?"
+If a farmer asks: "FarmCast gave me a dry-spell warning. What should I do?"
 
 Respond:
 
