@@ -1,7 +1,7 @@
 import json
 import base64
 import time
-
+import os
 import numpy as np
 import pandas as pd
 import requests
@@ -414,6 +414,23 @@ def render_about():
     "We may introduce optional user information in future versions to improve "
     "the service, with appropriate notice and consent."
 )
+
+def audio_button(path, button_label):
+    ext = path.rsplit(".", 1)[-1].lower()
+    mime = {"mp3": "audio/mpeg", "wav": "audio/wav", "m4a": "audio/mp4"}.get(ext, "audio/mpeg")
+    with open(path, "rb") as f:
+        b64 = base64.b64encode(f.read()).decode()
+    html = f"""
+    <button id="b" style="background:#2E7D32;color:white;border:none;padding:10px 18px;
+    border-radius:8px;font-size:16px;cursor:pointer;">🔊 {button_label}</button>
+    <audio id="a" src="data:{mime};base64,{b64}"></audio>
+    <script>
+    const a = document.getElementById('a');
+    document.getElementById('b').onclick = () => {{ a.currentTime = 0; a.play(); }};
+    </script>
+    """
+    components.html(html, height=60)
+
 # ---------- state ----------
 def set_example():
     st.session_state["days"] = pd.DataFrame(EXAMPLE["data"])
@@ -640,7 +657,18 @@ with main_col:
                     if warn
                     else t("ok_title") + ". " + t("ok_body")
                 )
+
+                kind = "warn" if warn else "ok"
+                clip = None
                 if lang == "Yorùbá":
+                    clip = next(
+                        (f"audio/yoruba_{kind}.{e}" for e in ("mp3", "wav", "m4a")
+                         if os.path.exists(f"audio/yoruba_{kind}.{e}")),
+                        None,
+                    )
+                if clip:
+                    audio_button(clip, t("listen"))
+                elif lang == "Yorùbá":
                     st.caption("🔇 Read-aloud is not available in Yorùbá yet.")
                 else:
                     listen_button(speech, lang, t("listen"))
