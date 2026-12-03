@@ -6,7 +6,7 @@
 
 Rainfall-based planting and dry-spell guidance for maize farmers in Ilorin, Kwara State, Nigeria.
 
-**Live app:** https://maizeguard.streamlit.app
+**Live app:** https://farmcastai.streamlit.app/
 
 ## The problem
 
@@ -16,7 +16,7 @@ Maize farmers in Ilorin plant when the rains start, but the start varies a lot f
 
 - **Dry-spell warning:** checks the last 14 days of weather and warns if a dry spell (8 or more days in a row with less than 1 mm of rain) may start in the next 7 days.
 - **Ask MaizeGuard:** an assistant that explains the result and answers questions about maize planting in Ilorin, using a written knowledge base.
-- **Local languages:** English, Pidgin and Yorùbá. Read-aloud is available for English and Pidgin text using the browser's voice.
+- **Local languages:** English and Yorùbá. Read-aloud is available for English and Yoruba text using the browser's voice.
 - **Weather summary:** rain in the last 14 days, rainy days, dry days in a row, and average maximum temperature.
 
 ## How it works
@@ -43,7 +43,6 @@ Maize farmers in Ilorin plant when the rains start, but the start varies a lot f
 - It was trained on Ilorin only and on March to October only.
 - It does not predict how much rain will fall.
 - The assistant can make mistakes. It is told to stay within the knowledge base and never to invent forecasts.
-- Pidgin and Yorùbá read-aloud depend on the voices installed on the user's device.
 
 ## Run it locally
 

@@ -11,6 +11,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 from google import genai
 from google.genai import types
+import hashlib
 
 try:
     from PIL import Image
@@ -393,11 +394,8 @@ def render_about():
     "the service, with appropriate notice and consent."
 )
 
-def audio_button(path, button_label):
-    ext = path.rsplit(".", 1)[-1].lower()
-    mime = {"mp3": "audio/mpeg", "wav": "audio/wav", "m4a": "audio/mp4"}.get(ext, "audio/mpeg")
-    with open(path, "rb") as f:
-        b64 = base64.b64encode(f.read()).decode()
+def play_button(data, button_label, mime="audio/mpeg"):
+    b64 = base64.b64encode(data).decode()
     html = f"""
     <button id="b" style="background:#2E7D32;color:white;border:none;padding:10px 18px;
     border-radius:8px;font-size:16px;cursor:pointer;">🔊 {button_label}</button>
@@ -408,6 +406,78 @@ def audio_button(path, button_label):
     </script>
     """
     components.html(html, height=60)
+
+
+def audio_button(path, button_label):
+    ext = path.rsplit(".", 1)[-1].lower()
+    mime = {"mp3": "audio/mpeg", "wav": "audio/wav", "m4a": "audio/mp4"}.get(ext, "audio/mpeg")
+    with open(path, "rb") as f:
+        play_button(f.read(), button_label, mime)
+
+
+MAX_VOICE_PER_SESSION = 8
+
+
+@st.cache_data(show_spinner=False)
+def _yoruba_voice_clip(text):
+    key = st.secrets["YARNGPT_API_KEY"]
+    voice = st.secrets["YARNGPT_VOICE_YO"]
+    if len(text) > 450:
+        cut = text[:450]
+        end = max(cut.rfind("."), cut.rfind("?"), cut.rfind("!"))
+        text = cut[: end + 1] if end > 0 else cut
+    base = "https://api.yarngpt.ai"
+    h = {"Authorization": f"Bearer {key}"}
+    r = requests.post(f"{base}/api/v1/tts/prepare", headers=h,
+                      json={"text": text, "voice": voice, "output_format": "mp3"}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"prepare failed {r.status_code}")
+    a = requests.get(base + r.json()["stream_url"], timeout=120)
+    if a.status_code != 200 or len(a.content) < 2000:
+        raise RuntimeError(f"audio failed {a.status_code}")
+    return a.content
+
+
+def speak_yoruba(text):
+    try:
+        return _yoruba_voice_clip(text)
+    except Exception as e:
+        print("Voice error:", e)
+        return None
+
+
+def transcribe_audio(data):
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        return None
+    client = genai.Client(api_key=api_key)
+    prompt = (
+        "Transcribe this audio exactly as spoken. The speaker may use English or Yoruba. "
+        "Return only the transcript text, nothing else."
+    )
+    for model_name in GEMINI_MODELS:
+        try:
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=[prompt, types.Part.from_bytes(data=data, mime_type="audio/wav")],
+            )
+            text = (resp.text or "").strip()
+            if text:
+                return text
+        except Exception as e:
+            print("Transcribe error:", model_name, e)
+    return None
+
+
+def show_message(m):
+    with st.chat_message(m["role"]):
+        st.write(m["text"])
+        if m["role"] == "assistant":
+            if m.get("audio"):
+                play_button(m["audio"], TEXT["listen"]["Yorùbá"])
+            elif m.get("lang", "English") != "Yorùbá":
+                listen_button(m["text"], "English", TEXT["listen"]["English"])
 
 # ---------- state ----------
 def set_example():
@@ -589,8 +659,90 @@ with nav_col:
         label_visibility="collapsed",
     )
 
-question = st.chat_input("Ask a question...") if choice == "ask" else None
+def play_button(data, button_label, mime="audio/mpeg"):
+    b64 = base64.b64encode(data).decode()
+    html = f"""
+    <button id="b" style="background:#2E7D32;color:white;border:none;padding:10px 18px;
+    border-radius:8px;font-size:16px;cursor:pointer;">🔊 {button_label}</button>
+    <audio id="a" src="data:{mime};base64,{b64}"></audio>
+    <script>
+    const a = document.getElementById('a');
+    document.getElementById('b').onclick = () => {{ a.currentTime = 0; a.play(); }};
+    </script>
+    """
+    components.html(html, height=60)
 
+
+def audio_button(path, button_label):
+    ext = path.rsplit(".", 1)[-1].lower()
+    mime = {"mp3": "audio/mpeg", "wav": "audio/wav", "m4a": "audio/mp4"}.get(ext, "audio/mpeg")
+    with open(path, "rb") as f:
+        play_button(f.read(), button_label, mime)
+
+
+MAX_VOICE_PER_SESSION = 8
+
+
+@st.cache_data(show_spinner=False)
+def _yoruba_voice_clip(text):
+    key = st.secrets["YARNGPT_API_KEY"]
+    voice = st.secrets["YARNGPT_VOICE_YO"]
+    if len(text) > 450:
+        cut = text[:450]
+        end = max(cut.rfind("."), cut.rfind("?"), cut.rfind("!"))
+        text = cut[: end + 1] if end > 0 else cut
+    base = "https://api.yarngpt.ai"
+    h = {"Authorization": f"Bearer {key}"}
+    r = requests.post(f"{base}/api/v1/tts/prepare", headers=h,
+                      json={"text": text, "voice": voice, "output_format": "mp3"}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"prepare failed {r.status_code}")
+    a = requests.get(base + r.json()["stream_url"], timeout=120)
+    if a.status_code != 200 or len(a.content) < 2000:
+        raise RuntimeError(f"audio failed {a.status_code}")
+    return a.content
+
+
+def speak_yoruba(text):
+    try:
+        return _yoruba_voice_clip(text)
+    except Exception as e:
+        print("Voice error:", e)
+        return None
+
+
+def transcribe_audio(data):
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        return None
+    client = genai.Client(api_key=api_key)
+    prompt = (
+        "Transcribe this audio exactly as spoken. The speaker may use English or Yoruba. "
+        "Return only the transcript text, nothing else."
+    )
+    for model_name in GEMINI_MODELS:
+        try:
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=[prompt, types.Part.from_bytes(data=data, mime_type="audio/wav")],
+            )
+            text = (resp.text or "").strip()
+            if text:
+                return text
+        except Exception as e:
+            print("Transcribe error:", model_name, e)
+    return None
+
+
+def show_message(m):
+    with st.chat_message(m["role"]):
+        st.write(m["text"])
+        if m["role"] == "assistant":
+            if m.get("audio"):
+                play_button(m["audio"], TEXT["listen"]["Yorùbá"])
+            elif m.get("lang", "English") != "Yorùbá":
+                listen_button(m["text"], "English", TEXT["listen"]["English"])
 with main_col:
     if choice == "warn":
         if st.button(t("predict"), type="primary"):
@@ -670,16 +822,39 @@ with main_col:
         if "chat" not in st.session_state:
             st.session_state["chat"] = []
 
-        for m in st.session_state["chat"]:
-            with st.chat_message(m["role"]):
-                st.write(m["text"])
+        chat_box = st.container(height=420, border=True)
+        question = st.chat_input("Type your question...")
 
-        if question:
-            with st.chat_message("user"):
-                st.write(question)
-            with st.spinner("Thinking..."):
-                answer = ask_assistant(st.session_state["chat"], question, lang)
-            with st.chat_message("assistant"):
-                st.write(answer)
-            st.session_state["chat"].append({"role": "user", "text": question})
-            st.session_state["chat"].append({"role": "assistant", "text": answer})
+        mic = None
+        if hasattr(st, "audio_input"):
+            with st.expander("🎤 Ask by voice"):
+                mic = st.audio_input("Record your question")
+        if mic is not None:
+            data = mic.getvalue()
+            h = hashlib.md5(data).hexdigest()
+            if h != st.session_state.get("mic_hash"):
+                st.session_state["mic_hash"] = h
+                with st.spinner("Listening..."):
+                    heard = transcribe_audio(data)
+                if heard:
+                    question = heard
+                else:
+                    st.warning("I could not hear that clearly. Please try again.")
+
+        with chat_box:
+            for m in st.session_state["chat"]:
+                show_message(m)
+            if question:
+                with st.chat_message("user"):
+                    st.write(question)
+                with st.spinner("Thinking..."):
+                    answer = ask_assistant(st.session_state["chat"], question, lang)
+                msg = {"role": "assistant", "text": answer, "lang": lang, "audio": None}
+                used = st.session_state.get("voice_count", 0)
+                if lang == "Yorùbá" and used < MAX_VOICE_PER_SESSION:
+                    msg["audio"] = speak_yoruba(answer)
+                    if msg["audio"]:
+                        st.session_state["voice_count"] = used + 1
+                st.session_state["chat"].append({"role": "user", "text": question})
+                st.session_state["chat"].append(msg)
+                show_message(msg)
